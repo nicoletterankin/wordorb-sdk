@@ -4,10 +4,23 @@ Official Node.js / TypeScript SDK for the [Word Orb](https://wordorb.ai) API.
 
 162,000+ words across 47 languages. Daily lessons, assessments, knowledge graph, and multilingual vocabulary enrichment.
 
+> **Not on npm yet.** We have not published `@wordorb/sdk` on npm. If you find a package with this name on a registry, it is not from us. Build it from this repository, as shown below. A separate, smaller SDK named [`wordorb`](https://www.npmjs.com/package/wordorb) is on npm and is ours.
+
 ## Quickstart
 
+Build the SDK from this repository:
+
 ```bash
-npm install @wordorb/sdk
+git clone https://github.com/nicoletterankin/wordorb-sdk.git
+cd wordorb-sdk
+npm install
+npm run build
+```
+
+Then add it to your own project by path:
+
+```bash
+npm install /path/to/wordorb-sdk
 ```
 
 ```ts
@@ -158,31 +171,31 @@ Rate limit responses (HTTP 429) are automatically retried up to 3 times with exp
 
 ## CLI
 
-Look up any word from the command line:
+After the build above, look up any word from the command line, from inside the `wordorb-sdk` folder:
 
 ```bash
-npx @wordorb/sdk courage
+node dist/cli.js courage
 
 # Multilingual
-npx @wordorb/sdk courage --lang ja
+node dist/cli.js courage --lang ja
 
 # Daily lesson
-npx @wordorb/sdk --lesson 42
+node dist/cli.js --lesson 42
 
 # Assessment
-npx @wordorb/sdk --quiz 42
+node dist/cli.js --quiz 42
 
 # Knowledge graph
-npx @wordorb/sdk --graph integrity
+node dist/cli.js --graph integrity
 
 # Platform stats
-npx @wordorb/sdk --stats
+node dist/cli.js --stats
 
 # JSON output
-npx @wordorb/sdk courage --json
+node dist/cli.js courage --json
 
 # With API key
-npx @wordorb/sdk resilience --key wo_...
+node dist/cli.js resilience --key wo_...
 ```
 
 ## Framework Integrations
@@ -251,7 +264,7 @@ export default {
 import subprocess, json
 
 result = subprocess.run(
-    ["npx", "@wordorb/sdk", "courage", "--json"],
+    ["node", "dist/cli.js", "courage", "--json"],
     capture_output=True, text=True
 )
 word = json.loads(result.stdout)
