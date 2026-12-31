@@ -4,16 +4,29 @@ Official Node.js / TypeScript SDK for the [Word Orb](https://wordorb.ai) API.
 
 162,000+ words across 47 languages. Daily lessons, assessments, knowledge graph, and multilingual vocabulary enrichment.
 
+> **Not on npm yet.** We have not published `@wordorb/sdk` on npm. If you find a package with this name on a registry, it is not from us. Build it from this repository, as shown below. A separate, smaller SDK named [`wordorb`](https://www.npmjs.com/package/wordorb) is on npm and is ours.
+
 ## Quickstart
 
+Build the SDK from this repository:
+
 ```bash
-npm install @wordorb/sdk
+git clone https://github.com/nicoletterankin/wordorb-sdk.git
+cd wordorb-sdk
+npm install
+npm run build
+```
+
+Then add it to your own project by path:
+
+```bash
+npm install /path/to/wordorb-sdk
 ```
 
 ```ts
 import { WordOrb } from "@wordorb/sdk";
 
-const orb = new WordOrb(); // free tier — 50 requests/day, no key needed
+const orb = new WordOrb(); // no key: 200 calls/day per IP
 
 const word = await orb.enrich("courage");
 console.log(word.def);        // "Courage is the ability to face fear..."
@@ -33,11 +46,11 @@ const orb = new WordOrb({ apiKey: "wo_..." });
 // Set WORDORB_API_KEY=wo_...
 const orb = new WordOrb(); // auto-reads env var
 
-// Option 3: Free tier (no key)
-const orb = new WordOrb(); // 50 requests/day
+// Option 3: No key
+const orb = new WordOrb(); // 200 calls/day per IP; a key gives 10,000/day
 ```
 
-Get a free API key at [wordorb.ai/pricing](https://wordorb.ai/pricing).
+Get an API key at [wordorb.ai/pricing](https://wordorb.ai/pricing).
 
 ## API Reference
 
@@ -158,31 +171,31 @@ Rate limit responses (HTTP 429) are automatically retried up to 3 times with exp
 
 ## CLI
 
-Look up any word from the command line:
+After the build above, look up any word from the command line, from inside the `wordorb-sdk` folder:
 
 ```bash
-npx @wordorb/sdk courage
+node dist/cli.js courage
 
 # Multilingual
-npx @wordorb/sdk courage --lang ja
+node dist/cli.js courage --lang ja
 
 # Daily lesson
-npx @wordorb/sdk --lesson 42
+node dist/cli.js --lesson 42
 
 # Assessment
-npx @wordorb/sdk --quiz 42
+node dist/cli.js --quiz 42
 
 # Knowledge graph
-npx @wordorb/sdk --graph integrity
+node dist/cli.js --graph integrity
 
 # Platform stats
-npx @wordorb/sdk --stats
+node dist/cli.js --stats
 
 # JSON output
-npx @wordorb/sdk courage --json
+node dist/cli.js courage --json
 
 # With API key
-npx @wordorb/sdk resilience --key wo_...
+node dist/cli.js resilience --key wo_...
 ```
 
 ## Framework Integrations
@@ -247,11 +260,13 @@ export default {
 
 ### Python (via subprocess)
 
+Run this from the project where you installed the SDK by path:
+
 ```python
 import subprocess, json
 
 result = subprocess.run(
-    ["npx", "@wordorb/sdk", "courage", "--json"],
+    ["node", "node_modules/@wordorb/sdk/dist/cli.js", "courage", "--json"],
     capture_output=True, text=True
 )
 word = json.loads(result.stdout)
@@ -262,7 +277,7 @@ print(word["def"])
 
 ```ts
 const orb = new WordOrb({
-  apiKey: "wo_...",           // optional — omit for free tier
+  apiKey: "wo_...",           // optional — omit to use WORDORB_API_KEY or the no-key limit
   baseUrl: "https://wordorb.ai", // default
   timeout: 15000,             // ms, default 15s
   maxRetries: 3,              // rate-limit retries, default 3
