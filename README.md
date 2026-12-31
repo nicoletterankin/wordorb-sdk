@@ -37,7 +37,7 @@ const orb = new WordOrb(); // auto-reads env var
 const orb = new WordOrb(); // 200 calls/day per IP; a key gives 10,000/day
 ```
 
-Get a free API key at [wordorb.ai/pricing](https://wordorb.ai/pricing).
+Get an API key at [wordorb.ai/pricing](https://wordorb.ai/pricing).
 
 ## API Reference
 
