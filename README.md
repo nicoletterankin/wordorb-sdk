@@ -260,11 +260,13 @@ export default {
 
 ### Python (via subprocess)
 
+Run this from the project where you installed the SDK by path:
+
 ```python
 import subprocess, json
 
 result = subprocess.run(
-    ["node", "dist/cli.js", "courage", "--json"],
+    ["node", "node_modules/@wordorb/sdk/dist/cli.js", "courage", "--json"],
     capture_output=True, text=True
 )
 word = json.loads(result.stdout)
@@ -275,7 +277,7 @@ print(word["def"])
 
 ```ts
 const orb = new WordOrb({
-  apiKey: "wo_...",           // optional — omit to use the no-key limit
+  apiKey: "wo_...",           // optional — omit to use WORDORB_API_KEY or the no-key limit
   baseUrl: "https://wordorb.ai", // default
   timeout: 15000,             // ms, default 15s
   maxRetries: 3,              // rate-limit retries, default 3
